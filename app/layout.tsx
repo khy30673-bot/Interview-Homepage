@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/site.config";
 import "./globals.css";
+import Script from "next/script";
 
 // PRD §S-4 폰트: Pretendard 또는 next/font의 Noto Sans KR.
 // 가변 폰트(100~900)를 그대로 받아 워드마크 강조(900)와 버튼 라벨(500)을 모두 커버합니다.
@@ -31,6 +32,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             flex로만 잡혀 있으면 자식의 min-height:100%가 해소되지 않습니다. */}
         <main className="flex flex-1 flex-col">{children}</main>
         <SiteFooter />
+                <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1EHCJVSTDJ"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1EHCJVSTDJ');
+          `}
+        </Script>
       </body>
     </html>
   );
